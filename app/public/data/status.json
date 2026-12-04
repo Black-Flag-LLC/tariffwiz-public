@@ -1,19 +1,10 @@
 {
- "rulesChecked": "2026-12-02",
+ "rulesChecked": "2026-12-03",
  "revision": "2026HTSRev23",
  "latestRevision": {
   "name": "2026HTSRev23",
   "title": "Revision 23 (2026)",
   "from": "11/10/2026"
  },
- "pending": [
-  {
-   "doc": "2026-24712",
-   "title": "Clarifications to the Harmonized Tariff Schedule of the United States for Duties Imposed by Presidential Proclamation 11052",
-   "type": "Notice",
-   "date": "2026-12-07",
-   "url": "https://www.federalregister.gov/public-inspection/2026-24712/clarifications-to-the-harmonized-tariff-schedule-of-the-united-states-for-duties-imposed-by",
-   "inspection": true
-  }
- ]
+ "pending": []
 }
