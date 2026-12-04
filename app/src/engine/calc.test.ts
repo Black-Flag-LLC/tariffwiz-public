@@ -204,15 +204,47 @@ describe('fees and guards', () => {
     const at = (hts: string, origin: string, value: number, extra: Partial<Input>, answers = {}) =>
       run(hts, origin, value, { entryDate: '2026-12-10', ...extra }, answers).duty;
     const docs = { polyDocs: 'resale_at_or_above' };
-    expect(at('8541.43.00.10', 'CN', 45000, { quantity: 1000, quantity2: 450000 })).toBe(205875);          // 1: no documentation
-    expect(at('8541.43.00.10', 'DE', 320000, { quantity: 2000, quantity2: 800000 }, docs)).toBe(80000);     // 2: EU deal, MIP met
+    // FR 2026-24712 (same effective date): note 52(f)(9) exempts these goods from the forced-labor duty, so examples
+    // 1, 2 and 5 lose their note 52 line (CN 12.5% $5,625; DE 10% all-in $32,000; IN 10% $15,000); the rest are unchanged.
+    expect(at('8541.43.00.10', 'CN', 45000, { quantity: 1000, quantity2: 450000 })).toBe(200250);          // 1: no documentation
+    expect(at('8541.43.00.10', 'DE', 320000, { quantity: 2000, quantity2: 800000 }, docs)).toBe(48000);     // 2: EU deal, MIP met
     expect(at('2804.61.00.00', 'DE', 180000, { quantity: 10000 }, docs)).toBe(30000);                     // 3: polysilicon shortfall
     expect(at('3818.00.00.45', 'MY', 40000, { quantity: 500 })).toBe(56000);                                // 4: wafers, no documentation
-    expect(at('8541.42.00.10', 'IN', 150000, { quantity: 1, quantity2: 1000000 }, { polyDocs: 'pre_aug6_contract' })).toBe(107500); // 5
+    expect(at('8541.42.00.10', 'IN', 150000, { quantity: 1, quantity2: 1000000 }, { polyDocs: 'pre_aug6_contract' })).toBe(92500); // 5
     expect(at('8541.43.00.10', 'MX', 70000, { quantity: 1, quantity2: 200000, claim: 'S' }, docs)).toBe(16500);      // 6: USMCA
     // not before 12:01 a.m. 2026-12-04, and not GaAs wafers (3818.00.0010)
-    expect(headings(run('8541.43.00.10', 'CN', 45000, { entryDate: '2026-12-03', quantity: 1000, quantity2: 450000 }))).not.toContain('9903.45.36');
-    expect(headings(run('3818.00.00.10', 'MY', 40000, { entryDate: '2026-12-10', quantity: 500 })).some((h) => h.startsWith('9903.45.3'))).toBe(false);
+    expect(headings(run('8541.43.00.10', 'CN', 45000, { entryDate: '2026-12-03', quantity: 1000, quantity2: 450000 }))).not.toContain('9903.45.50');
+    expect(headings(run('3818.00.00.10', 'MY', 40000, { entryDate: '2026-12-10', quantity: 500 })).some((h) => /^9903\.45\.(4\d|5[0-3])$/.test(h))).toBe(false);
+  });
+  it('polysilicon clarifications (FR 2026-24712): new headings, ingots, onshoring, non-polysilicon goods, note 52(f)(9)', () => {
+    const r = (hts: string, origin: string, value: number, extra: Partial<Input>, answers: Answers = {}) =>
+      run(hts, origin, value, { entryDate: '2026-12-10', ...extra }, answers);
+    const docs: Answers = { polyDocs: 'resale_at_or_above' };
+    // headings: documented (a)(ii) .43–.46, undocumented (a)(iii) .47–.50; ad valorem .40 general, .41 deal, .42 UK
+    expect(charged(r('8541.43.00.10', 'GB', 100000, { quantity: 1, quantity2: 200000 }))).toEqual(['9903.45.42=10000', '9903.45.50=76000']);
+    expect(charged(r('8541.42.00.10', 'MY', 100000, { quantity: 1, quantity2: 1000000 }, docs))).toEqual(['9903.45.40=15000', '9903.45.45=120000']);
+    // polysilicon not in ingot form: $21/kg only, .52 shows no ad valorem; ingots: +15% and $100/kg (Annex I item (ii))
+    const poly = r('2804.61.00.00', 'DE', 50000, { quantity: 1000 });
+    expect(charged(poly)).toEqual(['9903.45.47=21000']);
+    expect(headings(poly)).toContain('9903.45.52');
+    expect(charged(r('2804.61.00.00', 'CN', 50000, { quantity: 1000 }, { polyForm: 'ingot' }))).toContain('9903.45.48=100000');
+    expect(charged(r('2804.61.00.00', 'CN', 50000, { quantity: 1000 }, { polyForm: 'ingot' }))).toContain('9903.45.40=7500');
+    expect(charged(r('2804.61.00.00', 'JP', 50000, { quantity: 1000 }, { polyForm: 'ingot', ...docs }))).toContain('9903.45.44=50000');
+    // 42(e): silicon or cells/modules/compounds not made from polysilicon pay neither duty, and note 52 still applies
+    const sil = r('2804.61.00.00', 'DE', 50000, { quantity: 1000 }, { polyForm: 'no_polysilicon' });
+    expect(headings(sil)).toContain('9903.45.53');
+    expect(charged(sil).some((l) => l.startsWith('9903.45.'))).toBe(false);
+    const thin = r('8541.42.00.80', 'MY', 100000, { quantity: 1, quantity2: 1000000 }, { polyNotFromPoly: true });
+    expect(headings(thin)).toEqual(expect.arrayContaining(['9903.45.52', '9903.45.53']));
+    expect(charged(thin)).toEqual(['9903.05.54=10000']);
+    // onshoring (.51): polysilicon, doped wafers and cells only, not modules or doped compounds (3818.00.0091);
+    // still under .40–.51, so note 52 is exempt (9903.05.90) though no polysilicon duty is paid
+    const on = r('8541.42.00.10', 'IN', 150000, { quantity: 1, quantity2: 1000000 }, { polyOnshoring: true });
+    expect(headings(on)).toEqual(expect.arrayContaining(['9903.45.51', '9903.05.90']));
+    expect(on.duty).toBe(0);
+    for (const hts of ['8541.43.00.10', '3818.00.00.91'])
+      expect(r(hts, 'IN', 1000, { quantity: 1, quantity2: 100 }).questions.some((q) => q.id === 'polyOnshoring')).toBe(false);
+    expect(charged(r('3818.00.00.91', 'KR', 40000, { quantity: 500 }))).toEqual(['9903.45.41=6000', '9903.45.48=50000']);
   });
   it('AGOA ends 2026-12-31 (GN16(c)): the claim is refused for later entries', () => {
     expect(run('6401.10.00.00', 'KE', 10000, { claim: 'D', entryDate: '2026-12-31' }).duty).toBe(0);
@@ -262,7 +294,7 @@ describe('fees and guards', () => {
   });
   it('polysilicon minimum-price shortfall uses the entered value, also under a Chapter 98 claim (PP 11052 cl. (2)(c))', () => {
     const mip = (ch98?: Input['ch98']) => run('8541.43.00.10', 'MY', 100000, { entryDate: '2026-12-10', quantity: 1, quantity2: 200000, ch98 },
-      { polyDocs: 'resale_at_or_above' } as Answers).lines.find((l) => l.heading === '9903.45.36')?.amount;
+      { polyDocs: 'resale_at_or_above' } as Answers).lines.find((l) => l.heading === '9903.45.46')?.amount;   // .36 until FR 2026-24712
     expect(mip()).toBe(0);
     expect(mip({ provision: '9802.00.80', deduct: 60000 })).toBe(0);   // entered value $100,000 is above $76,000
   });

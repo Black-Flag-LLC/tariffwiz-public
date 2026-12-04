@@ -200,6 +200,11 @@
    "doc": "2026-24546",
    "date": "2026-12-03",
    "note": "USTR notice of determination and request for comments (Dockets USTR-2026-0741/0736, Section 301 Singapore structural excess capacity): finds practices actionable and proposes considering duties of up to 20% net of existing Section 301 tariffs on Singaporean goods (possibly adjusted to 10% per good), with exemptions; proposal only, comments due 2027-01-05, hearing 2027-01-25, no rate or effective date adopted. Nothing to encode. Reviewed by hand from the full text (the runner got a Federal Register 'Request Access' page)."
+  },
+  {
+   "doc": "2026-24712",
+   "date": "2026-12-03",
+   "note": "BIS notice clarifying Proclamation 11052 (polysilicon Section 232), effective for entries from 2026-12-04: Annex II superseded. Encoded: headings renumbered to 9903.45.40-.42 (ad valorem: +15% / 15% all-in deal countries / UK +10%), .43-.46 documented and .47-.50 undocumented minimum-price duties; polysilicon ingots (2804.61.00) moved to item (ii) (+15% and $100/kg); .51 onshoring limited to polysilicon, doped wafers and cells (not modules or 3818.00.0091); .52/.53 for goods not made from polysilicon (neither duty); note 52(f)(9) / 9903.05.90 exempts goods under .40-.51 from the Section 301 forced-labor duties. Equipment under .51 not modelled."
   }
  ]
 }
