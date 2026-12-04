@@ -6,5 +6,30 @@
   "title": "Revision 23 (2026)",
   "from": "11/10/2026"
  },
- "pending": []
+ "pending": [
+  {
+   "doc": "2026-24669",
+   "title": "Foreign-Trade Zone (FTZ) 152, Notification of Proposed Production Activity; The Braun Corporation; (Wheelchair-Accessible Vehicles and Mobility Transportation); Winamac, Indiana",
+   "type": "Notice",
+   "date": "2026-12-04",
+   "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24669/foreign-trade-zone-ftz-152-notification-of-proposed-production-activity-the-braun-corporation",
+   "inspection": false
+  },
+  {
+   "doc": "2026-24671",
+   "title": "Foreign-Trade Zone (FTZ) 64, Notification of Proposed Production Activity; Sandvik Mining and Construction USA, LLC; (Rotary Drill Rigs); Alachua, Florida",
+   "type": "Notice",
+   "date": "2026-12-04",
+   "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24671/foreign-trade-zone-ftz-64-notification-of-proposed-production-activity-sandvik-mining-and",
+   "inspection": false
+  },
+  {
+   "doc": "2026-24863",
+   "title": "Procedures to Apply for Company-Specific Onshoring Agreements to Obtain Tariff Adjustments for Polysilicon and Polysilicon Derivatives under Proclamation 11052",
+   "type": "Notice",
+   "date": "2026-12-08",
+   "url": "https://www.federalregister.gov/public-inspection/2026-24863/procedures-to-apply-for-company-specific-onshoring-agreements-to-obtain-tariff-adjustments-for",
+   "inspection": true
+  }
+ ]
 }
