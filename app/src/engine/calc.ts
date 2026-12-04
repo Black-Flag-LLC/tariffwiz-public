@@ -1019,36 +1019,56 @@ function craneChinaLink(c: Ctx): Line[] {
 }
 
 /** Note 41: Section 201 safeguard on quartz surface products (countertops, slabs), from 2026-08-15. */
-/** Section 232 polysilicon (Proclamation 11052, note 42, entries from 2026-12-04). Two duties, both on top of every
- *  other duty and any FTA rate (note 42(b)): an ad valorem duty by origin on wafers, cells and modules (9903.45.30 +15%,
- *  .31 15% all-in for the deal countries, .32 UK +10%), and a minimum-import-price (MIP) duty per kg or watt
- *  (.33–.36): the full MIP × quantity without the clause (2)(a) documentation, else only the shortfall below the MIP.
- *  The heading numbers are as printed in the proclamation; Rev 21 also uses 9903.45.30/.31 for quartz (a LEAD until an
- *  HTS revision renumbers). Note 52(f) does not name these headings, so note 52 still applies (literal reading). */
+/** Section 232 polysilicon (Proclamation 11052, note 42, entries from 2026-12-04, with the BIS clarifications of
+ *  FR 2026-24712, effective the same day). Two duties, both on top of every other duty and any FTA rate (note 42(b)):
+ *  an ad valorem duty by origin on polysilicon ingots, doped wafers and compounds, cells and modules (9903.45.40 +15%,
+ *  .41 15% all-in for the deal countries (42(c)), .42 UK +10%), and a minimum-import-price (MIP) duty per kg or watt:
+ *  documented under clause (2)(a) / 42(a)(ii) (.43–.46) only the shortfall below the MIP, else (42(a)(iii), .47–.50)
+ *  the full MIP × quantity. Polysilicon not in ingot form pays the MIP only (it is in no ad valorem heading; it files
+ *  .52, whose description names it). .51: an approved onshoring allotment (not for modules or 3818.00.0091), no duty.
+ *  42(e) / .52–.53: goods under these codes not made from polysilicon pay neither duty. Goods under .40–.51 are exempt
+ *  from the note 52 forced-labor duties (52(f)(9), via 9903.05.90); goods under .52/.53 are not. */
 function polysilicon232(c: Ctx): Line[] {
   const { input, rules } = c;
   const p = rules.poly;
   if (!p || input.entryDate < p.from) return [];
-  const g = p.groups.find((x) => x.codes.some((code) => c.line.digits.startsWith(digitsOf(code))));
-  if (!g) return [];
-  if (/0080$/.test(c.line.digits) && ask(c, { id: 'polyThinFilm', kind: 'yesno', defaultValue: false,
-    text: 'Is this a non-silicon thin-film (e.g. CdTe or CIGS) cell or module with no polysilicon?',
-    why: 'Thin-film products without polysilicon may be outside the polysilicon duties; the annex lists the code without saying.' }).value) return [];
+  const found = p.groups.filter((x) => x.codes.some((code) => c.line.digits.startsWith(digitsOf(code))));
+  if (!found.length) return [];
+  const cite = p.cite;
+  const zero = (heading: string, label: string, why: string): Line =>
+    ({ family: 's232', heading, label, rate: 'exempt', amount: 0, why, cite });
+  const notPoly = p.notPoly.codes.some((code) => c.line.digits.startsWith(digitsOf(code)));
+  let g = found[0];
+  if (found.length > 1) {   // 2804.61.00: Annex I item (i) polysilicon not in ingot form, item (ii) ingots, or 42(e)
+    const form = ask(c, { id: 'polyForm', kind: 'choice', defaultValue: 'not_ingot',
+      options: [{ value: 'not_ingot', label: 'Polysilicon, not in ingot form' }, { value: 'ingot', label: 'Polysilicon ingots' },
+        { value: 'no_polysilicon', label: 'Silicon that does not contain polysilicon' }],
+      text: 'What form is this silicon (99.99% or purer)?',
+      why: 'Polysilicon ingots also pay the 15% ad valorem duty and a $100/kg minimum price; other polysilicon pays $21/kg; silicon with no polysilicon pays neither.' });
+    if (form.value === 'no_polysilicon')
+      return [zero(p.notPoly.noSpecific, 'Section 232 polysilicon (not applied)', 'Silicon that does not contain polysilicon: no minimum-price duty (note 42(e)).')];
+    g = found.find((x) => x.form === form.value) ?? g;
+  } else if (notPoly && ask(c, { id: 'polyNotFromPoly', kind: 'yesno', defaultValue: false,
+    text: `Is this ${g.id === 'compounds' ? 'doped chemical compound' : g.id === 'cells' ? 'solar cell' : 'solar module'} made without polysilicon (e.g. CdTe or CIGS thin film)?`,
+    why: 'Goods under these codes that are not polysilicon or made from it are exempt from both polysilicon duties (note 42(e)).' }).value) {
+    return [zero(p.notPoly.noAdValorem, 'Section 232 polysilicon ad valorem (not applied)', 'Not made from polysilicon (note 42(e)).'),
+      zero(p.notPoly.noSpecific, 'Section 232 polysilicon minimum price (not applied)', 'Not made from polysilicon (note 42(e)).')];
+  }
   if (g.onshoring && ask(c, { id: 'polyOnshoring', kind: 'yesno', defaultValue: false,
     text: 'Is this import within a volume Commerce allotted to your approved polysilicon onshoring plan?',
-    why: 'Allotted volumes under an approved onshoring plan enter free of the polysilicon duties (Proclamation 11052 cl. (6)).' }).value) {
+    why: 'Allotted volumes under an approved onshoring plan enter free of the polysilicon duties (Proclamation 11052 cl. (6), note 42(d)).' }).value) {
     c.notes.push('Polysilicon onshoring allotment claimed: no Section 232 polysilicon duty. Keep the Commerce approval with the entry.');
-    return [];
+    return [zero(p.onshoring, 'Section 232 polysilicon (onshoring plan)', 'Within an approved onshoring allotment: no polysilicon duty (note 42(d)).')];
   }
   const out: Line[] = [];
-  const cite = p.cite;
+  if (!g.adValorem) out.push(zero(p.notPoly.noAdValorem, 'Section 232 polysilicon ad valorem (not applied)', 'Polysilicon not in ingot form has no ad valorem duty.'));
   if (g.adValorem) {
     if (p.deal.includes(input.origin) || (input.origin !== 'GB' && isEU(rules, input.origin) && p.deal.includes('EU'))) {
       const r = allIn(c, 15);
       out.push(add232(p.adv.deal, 'Section 232 polysilicon (deal rate)', r.pct, input.value,
         'Total duty is set to 15% for this country: the base rate is topped up.', cite, { rate: `15% all-in (+${fmtPct(Number(r.pct.toFixed(4)))})` }));
     } else if (p.uk.includes(input.origin)) out.push(add232(p.adv.uk, 'Section 232 polysilicon (UK)', 10, input.value, 'UK rate for polysilicon derivatives.', cite));
-    else out.push(add232(p.adv.general, 'Section 232 polysilicon', 15, input.value, 'Polysilicon ingots, wafers, solar cells and modules.', cite));
+    else out.push(add232(p.adv.general, 'Section 232 polysilicon', 15, input.value, 'Polysilicon ingots, doped wafers, solar cells and modules.', cite));
   }
   const docs = ask(c, { id: 'polyDocs', kind: 'choice', defaultValue: 'none',
     options: [{ value: 'none', label: 'No documentation' }, { value: 'resale_at_or_above', label: 'US resale at or above the minimum price' },
@@ -1060,7 +1080,7 @@ function polysilicon232(c: Ctx): Line[] {
   // cl. (2)(c): the shortfall below "the entered value on the entry summary" (the full value, also under Chapter 98)
   const amount = docs.value === 'none' ? floor : Math.max(0, floor - (input.entryValue ?? input.value));
   const unit = g.per === 'W' ? 'W' : 'kg';
-  out.push({ family: 's232', heading: g.heading, label: 'Section 232 polysilicon minimum import price', rate: `$${g.mip}/${unit}`, amount: cents(amount),
+  out.push({ family: 's232', heading: docs.value === 'none' ? g.heading.none : g.heading.docs, label: 'Section 232 polysilicon minimum import price', rate: `$${g.mip}/${unit}`, amount: cents(amount),
     why: !q.known ? `Charged at $${g.mip} per ${unit}: enter the ${g.per === 'W' ? 'total watts' : 'net kilograms'} to price it.`
       : docs.value === 'none' ? `No documentation: the full minimum price, $${g.mip} × ${q.qty.toLocaleString('en-US')} ${unit}.`
         : amount > 0 ? `Documented, but the entered value is below the minimum price: the shortfall is charged.`
@@ -1277,13 +1297,17 @@ function calculateCore(input: Input, line: HtsLine | undefined, rules: Rules, id
   if (ban) return { ...empty, line, error: ban, questions: c.questions };
   const baseLine = computeBase(c);
   const s232 = section232(c);
+  const poly = polysilicon232(c);
+  // note 52(f)(9) (FR 2026-24712): goods under the polysilicon headings 9903.45.40–.51 are exempt from note 52 only
+  const n52 = rules.poly?.n52;
+  const polyBlocks52 = !!n52 && poly.some((l) => l.heading >= n52[0] && l.heading <= n52[1]);
   const lines = [
     ...note51Canada(c, s232.blocksCountry),
     ...section301China(c),
     ...note50Brazil(c, s232.blocksCountry),
-    ...note52(c, s232.blocksCountry),
+    ...note52(c, s232.blocksCountry || polyBlocks52),
     ...s232.lines,
-    ...polysilicon232(c),
+    ...poly,
     ...quartzSafeguard(c),
     ...nicaragua301(c),
     ...agSafeguard(c),

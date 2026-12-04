@@ -60,9 +60,13 @@ export interface Rules {
   nic: { heading: string; origin: string[]; schedule: { from: string; to: string | null; pct: number }[] };
   /** note 43 drones: start, the (c)(5) small-drone parts date, and CBP's hold on the UK/partner headings */
   n43?: { from: string; partsFrom: string; partnerHold: boolean };
-  /** Section 232 polysilicon (PP 11052, note 42): ad valorem by origin + minimum import price per kg or watt */
-  poly?: { from: string; deal: string[]; uk: string[]; adv: { general: string; deal: string; uk: string }; cite: string;
-    groups: { id: string; label: string; codes: string[]; adValorem: boolean; mip: number; per: 'kg' | 'W'; heading: string; onshoring: boolean }[] };
+  /** Section 232 polysilicon (PP 11052 as clarified by FR 2026-24712, note 42): ad valorem by origin + minimum import
+   *  price per kg or watt, filed under a documented (a)(ii) or undocumented (a)(iii) heading; `onshoring` 9903.45.51;
+   *  `notPoly` the 42(e) headings for goods not made from polysilicon; `n52` the heading range note 52(f)(9) exempts. */
+  poly?: { from: string; deal: string[]; uk: string[]; adv: { general: string; deal: string; uk: string }; onshoring: string;
+    notPoly: { noAdValorem: string; noSpecific: string; codes: string[] }; n52: [string, string]; cite: string;
+    groups: { id: string; label: string; codes: string[]; form?: 'not_ingot' | 'ingot'; adValorem: boolean; mip: number; per: 'kg' | 'W';
+      heading: { docs: string; none: string }; onshoring: boolean }[] };
   expired: string[];
   /** dated changes to `lists`: inside [from, to] a list is the Rev list minus `remove` (exact codes) plus `add` */
   listChanges?: { list: string; from: string | null; to: string | null; add: string[]; remove: string[]; source: string }[];
@@ -90,7 +94,8 @@ export interface Answers {
   chipQualifies?: boolean;   // semiconductor meets note 39's technical test
   polyDocs?: string;         // Proclamation 11052 MIP documentation: 'none' | 'resale_at_or_above' | 'pre_aug6_contract'
   polyOnshoring?: boolean;   // within a Commerce-approved polysilicon onshoring allotment (cl. (6)(c))
-  polyThinFilm?: boolean;    // non-silicon thin-film cell/module (8541.4x.0080) with no polysilicon
+  polyForm?: string;         // 2804.61.00: 'not_ingot' polysilicon | 'ingot' polysilicon | 'no_polysilicon' silicon (note 42(e))
+  polyNotFromPoly?: boolean; // cell, module or doped compound (3818.00.0091) not made from polysilicon (note 42(e), 9903.45.52/.53)
   chipUse?: string;          // 'none' or the note 39(d) end-use heading 9903.79.03–.09
   pharmaType?: 'patented' | 'generic' | 'clinical' | 'other_pharma' | 'not_pharma';
   craneOldContract?: boolean; // STS crane under a sale contract dated before 2025-04-17, entered before 2027-04-18 (9903.91.16)
