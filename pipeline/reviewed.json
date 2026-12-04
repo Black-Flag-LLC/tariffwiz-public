@@ -180,6 +180,26 @@
    "doc": "2026-24600",
    "date": "2026-12-03",
    "note": "USTR technical correction to Proclamation 11030 (Haiti, CBERA 213A): inserts 'and published in the Federal Register by the Committee for the Implementation of Textile Agreements' into U.S. note 6(g)(i) to subchapter XX of chapter 98, effective 2025-12-20; wording of the cap's data source only, no rate, code, percentage or date change. Nothing to encode."
+  },
+  {
+   "doc": "2026-24542",
+   "date": "2026-12-03",
+   "note": "USTR notice of determination and request for comments (Dockets USTR-2026-0741/0735, Section 301 Malaysia structural excess capacity): finds practices actionable and proposes considering duties of up to 18% (alternatively up to 25%) net of existing Section 301 tariffs on Malaysian goods, with exemptions; proposal only, comments due 2027-01-05, hearing 2027-01-25, no rate or effective date adopted. Nothing to encode. Reviewed by hand from the full text (the runner got a Federal Register 'Request Access' page)."
+  },
+  {
+   "doc": "2026-24543",
+   "date": "2026-12-03",
+   "note": "USTR notice of determination and request for comments (Dockets USTR-2026-0741/0730, Section 301 EU structural excess capacity): finds practices actionable and proposes considering a 15% duty net of MFN and existing Section 301 tariffs (alternatively up to 20%) on EU goods, with Annex exemptions; proposal only, comments due 2027-01-05, hearing 2027-01-25, no rate or effective date adopted (the 2026-07-01 date cited is the EU's own regulation). Nothing to encode. Reviewed by hand from the full text (the runner got a Federal Register 'Request Access' page)."
+  },
+  {
+   "doc": "2026-24544",
+   "date": "2026-12-03",
+   "note": "USTR notice of determination and request for comments (Dockets USTR-2026-0741/0732, Section 301 Indonesia structural excess capacity): finds practices actionable and proposes considering duties of up to 18% (alternatively up to 25%) net of existing Section 301 tariffs on Indonesian goods, with Annex exemptions; proposal only, comments due 2027-01-05, hearing 2027-01-25, no rate or effective date adopted. Nothing to encode. Reviewed by hand from the full text (the runner got a Federal Register 'Request Access' page)."
+  },
+  {
+   "doc": "2026-24546",
+   "date": "2026-12-03",
+   "note": "USTR notice of determination and request for comments (Dockets USTR-2026-0741/0736, Section 301 Singapore structural excess capacity): finds practices actionable and proposes considering duties of up to 20% net of existing Section 301 tariffs on Singaporean goods (possibly adjusted to 10% per good), with exemptions; proposal only, comments due 2027-01-05, hearing 2027-01-25, no rate or effective date adopted. Nothing to encode. Reviewed by hand from the full text (the runner got a Federal Register 'Request Access' page)."
   }
  ]
 }
