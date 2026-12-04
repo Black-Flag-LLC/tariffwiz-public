@@ -42,7 +42,7 @@ CSMS_FEEDS = ["https://public.govdelivery.com/topics/USDHSCBP_3/feed.rss",   # A
 CSMS_TOPIC = re.compile(r"tariff|duty|duties|section (?:122|201|232|301|338)|chapter 99|99\d\d\.\d\d|harmonized|\bHTS"
                         r"|IEEPA|proclamation|exclusion|reciprocal|in-transit|quota|safeguard|merchandise processing"
                         r"|\bMPF\b|antidumping|countervailing|AD/CVD|de minimis|USMCA|trade agreement|drawback", re.I)
-UA = {"User-Agent": "Mozilla/5.0 (tariffwiz-watcher)"}  # GovDelivery answers 406 to bare clients
+UA = {"User-Agent": "tariffwiz-watcher/1.0 (+https://github.com/Black-Flag-LLC/tariffwiz-public)"}  # GovDelivery answers 406 to bare clients; USITC (Akamai) 403s a fake "Mozilla/5.0"
 
 
 def get(url):
