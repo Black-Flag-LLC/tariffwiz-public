@@ -6,5 +6,22 @@
   "title": "Revision 24 (2026)",
   "from": "12/07/2026"
  },
- "pending": []
+ "pending": [
+  {
+   "doc": "2026-25104",
+   "title": "Foreign-Trade Zone (FTZ) 224, Notification of Proposed Production Activity; Jubilant HollisterStier, LLC; (Drug Products); Spokane, Washington",
+   "type": "Notice",
+   "date": "2026-12-10",
+   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25104/foreign-trade-zone-ftz-224-notification-of-proposed-production-activity-jubilant-hollisterstier-llc",
+   "inspection": false
+  },
+  {
+   "doc": "2026-25105",
+   "title": "Foreign-Trade Zone (FTZ) 84, Notification of Proposed Production Activity; Conestoga Supply, LLC; (Oil-Country Tubular Goods); Houston, Texas",
+   "type": "Notice",
+   "date": "2026-12-10",
+   "url": "https://www.federalregister.gov/documents/2026/12/10/2026-25105/foreign-trade-zone-ftz-84-notification-of-proposed-production-activity-conestoga-supply-llc",
+   "inspection": false
+  }
+ ]
 }
