@@ -6,5 +6,30 @@
   "title": "Revision 24 (2026)",
   "from": "12/07/2026"
  },
- "pending": []
+ "pending": [
+  {
+   "doc": "2026-25236",
+   "title": "Foreign-Trade Zone (FTZ) 148, Notification of Proposed Production Activity; NGK Metals Corporation; (Beryllium Copper and Other High-Performance Copper Alloys); Sweetwater, Tennessee",
+   "type": "Notice",
+   "date": "2026-12-11",
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25236/foreign-trade-zone-ftz-148-notification-of-proposed-production-activity-ngk-metals-corporation",
+   "inspection": false
+  },
+  {
+   "doc": "2026-25239",
+   "title": "Foreign-Trade Zone (FTZ) 143, Notification of Proposed Production Activity; Peak Energy Technologies Inc.; (Energy Storage Systems); Sacramento, California",
+   "type": "Notice",
+   "date": "2026-12-11",
+   "url": "https://www.federalregister.gov/documents/2026/12/11/2026-25239/foreign-trade-zone-ftz-143-notification-of-proposed-production-activity-peak-energy-technologies-inc",
+   "inspection": false
+  },
+  {
+   "doc": "2026-25325",
+   "title": "Agency Information Collection Activities; Proposals, Submissions, and Approvals: Import, End-User, Delivery Verification Certificates and Firearms Entry Clearance Requirements",
+   "type": "Notice",
+   "date": "2026-12-14",
+   "url": "https://www.federalregister.gov/public-inspection/2026-25325/agency-information-collection-activities-proposals-submissions-and-approvals-import-end-user",
+   "inspection": true
+  }
+ ]
 }
