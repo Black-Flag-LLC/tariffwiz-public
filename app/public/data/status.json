@@ -6,5 +6,22 @@
   "title": "Revision 24 (2026)",
   "from": "12/07/2026"
  },
- "pending": []
+ "pending": [
+  {
+   "doc": "2026-25491",
+   "title": "Procedures to Apply for Company-Specific Onshoring Agreements to Obtain Tariff Adjustments for Unmanned Aircraft Systems under Proclamation 11055",
+   "type": "Notice",
+   "date": "2026-12-15",
+   "url": "https://www.federalregister.gov/public-inspection/2026-25491/procedures-to-apply-for-company-specific-onshoring-agreements-to-obtain-tariff-adjustments-for",
+   "inspection": true
+  },
+  {
+   "doc": "2026-25552",
+   "title": "Section 232 National Security Investigation of Imports of Batteries and their Derivatives",
+   "type": "Notice",
+   "date": "2026-12-16",
+   "url": "https://www.federalregister.gov/public-inspection/2026-25552/section-232-national-security-investigation-of-imports-of-batteries-and-their-derivatives",
+   "inspection": true
+  }
+ ]
 }
