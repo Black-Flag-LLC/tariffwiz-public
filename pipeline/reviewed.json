@@ -255,6 +255,11 @@
    "doc": "2026-25552",
    "date": "2026-12-12",
    "note": "BIS notice of request for public comments (Docket 261210-0014, XRIN 0694-XC148, BIS-2026-0199, Section 232 batteries and their derivatives incl. battery energy storage systems, inverters, capacitors, battery management systems): investigation initiated 2026-11-03, comments due 21 days after publication; no action or duty imposed. Nothing to encode."
+  },
+  {
+   "doc": "2026-25497",
+   "date": "2026-12-15",
+   "note": "USTR annual sugar trade-surplus determination (FR 2026-25497, applicable 2027-01-01): sets CY 2027 FTA duty-free sugar quantities under 9822.02.01/.03.01/.05.20/.06.10/.08.01/.09.17 (zero for CL, MA, DO, PE; 15,620 t CR, 40,800 t SV, 56,400 t GT, 11,360 t HN, 31,240 t NI, 61,250 t CO, 580 t PA). Quota quantities only; no rate, heading or date changes, and the engine leaves quota fill to the user (ftaInQuota). Nothing to encode."
   }
  ]
 }
