@@ -260,6 +260,11 @@
    "doc": "2026-25497",
    "date": "2026-12-15",
    "note": "USTR annual sugar trade-surplus determination (FR 2026-25497, applicable 2027-01-01): sets CY 2027 FTA duty-free sugar quantities under 9822.02.01/.03.01/.05.20/.06.10/.08.01/.09.17 (zero for CL, MA, DO, PE; 15,620 t CR, 40,800 t SV, 56,400 t GT, 11,360 t HN, 31,240 t NI, 61,250 t CO, 580 t PA). Quota quantities only; no rate, heading or date changes, and the engine leaves quota fill to the user (ftaInQuota). Nothing to encode."
+  },
+  {
+   "doc": "2026-25522",
+   "date": "2026-12-15",
+   "note": "FTZ 71 notice of proposed production activity (Coherent, carbon dioxide laser systems, Bloomfield CT): FTZ board notice, no change to any duty rate. Nothing to encode."
   }
  ]
 }
