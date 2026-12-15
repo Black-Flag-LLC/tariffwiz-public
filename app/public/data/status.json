@@ -1,27 +1,10 @@
 {
- "rulesChecked": "2026-12-14",
+ "rulesChecked": "2026-12-15",
  "revision": "2026HTSRev24",
  "latestRevision": {
   "name": "2026HTSRev24",
   "title": "Revision 24 (2026)",
   "from": "12/07/2026"
  },
- "pending": [
-  {
-   "doc": "2026-25497",
-   "title": "Determination of Trade Surplus in Certain Sugar and Syrup Goods and Sugar-Containing Products of Chile, Morocco, Costa Rica, the Dominican Republic, El Salvador, Guatemala, Honduras, Nicaragua, Peru, Colombia, and Panama",
-   "type": "Notice",
-   "date": "2026-12-15",
-   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25497/determination-of-trade-surplus-in-certain-sugar-and-syrup-goods-and-sugar-containing-products-of",
-   "inspection": false
-  },
-  {
-   "doc": "2026-25522",
-   "title": "Foreign-Trade Zone (FTZ) 71, Notification of Proposed Production Activity; Coherent, Inc.; (Carbon Dioxide Laser Systems); Bloomfield, Connecticut",
-   "type": "Notice",
-   "date": "2026-12-15",
-   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25522/foreign-trade-zone-ftz-71-notification-of-proposed-production-activity-coherent-inc-carbon-dioxide",
-   "inspection": false
-  }
- ]
+ "pending": []
 }
