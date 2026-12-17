@@ -270,6 +270,11 @@
    "doc": "2026-25558",
    "date": "2026-12-15",
    "note": "USTR notice of determination (Dockets USTR-2026-0067/0068, Section 301 Mexico structural excess capacity): finds practices actionable under Section 301(b); no action, rate or effective date proposed or adopted, any action left to subsequent proceedings. Nothing to encode."
+  },
+  {
+   "doc": "2026-25815",
+   "date": "2026-12-17",
+   "note": "CBP general notice of quarterly IRS interest rates on overdue accounts and refunds of customs duties (FR 2026-25815, applicable 2027-01-01, 19 U.S.C. 1505 / Rev. Rul. 2026-25): underpayments 8%, overpayments 8% non-corporate / 7% corporate. Interest on duty under/overpayments only; no duty rate, fee, heading or date the engine computes. Nothing to encode."
   }
  ]
 }
