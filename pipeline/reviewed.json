@@ -275,6 +275,11 @@
    "doc": "2026-25815",
    "date": "2026-12-17",
    "note": "CBP general notice of quarterly IRS interest rates on overdue accounts and refunds of customs duties (FR 2026-25815, applicable 2027-01-01, 19 U.S.C. 1505 / Rev. Rul. 2026-25): underpayments 8%, overpayments 8% non-corporate / 7% corporate. Interest on duty under/overpayments only; no duty rate, fee, heading or date the engine computes. Nothing to encode."
+  },
+  {
+   "doc": "2026-25951",
+   "date": "2026-12-19",
+   "note": "FTZ 265 notice of proposed production activity (Unimacts Company, steel tubes and tube splices, Conroe TX): FTZ board notice, no change to any duty rate. Nothing to encode."
   }
  ]
 }
