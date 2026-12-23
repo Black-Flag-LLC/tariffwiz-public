@@ -280,6 +280,11 @@
    "doc": "2026-25951",
    "date": "2026-12-19",
    "note": "FTZ 265 notice of proposed production activity (Unimacts Company, steel tubes and tube splices, Conroe TX): FTZ board notice, no change to any duty rate. Nothing to encode."
+  },
+  {
+   "doc": "2026-26229",
+   "date": "2026-12-23",
+   "note": "USTR determination (US-Australia FTA price-based beef safeguard, HTSUS ch.98 subch. XXII note 8(c)): trigger price not met for 2026, so no safeguard duty applies; AU beef continues under 9822.04.03 (Free) and from 2027-01-01 under 9822.04.01 (Free). No rate, code or date the calculator computes changes. Nothing to encode."
   }
  ]
 }
