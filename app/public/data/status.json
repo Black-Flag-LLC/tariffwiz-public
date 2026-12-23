@@ -1,27 +1,10 @@
 {
- "rulesChecked": "2026-12-22",
+ "rulesChecked": "2026-12-23",
  "revision": "2026HTSRev24",
  "latestRevision": {
   "name": "2026HTSRev24",
   "title": "Revision 24 (2026)",
   "from": "12/07/2026"
  },
- "pending": [
-  {
-   "doc": "2026-26229",
-   "title": "Determination: Price-based Beef Safeguard Under the U.S.-Australia Free Trade Agreement",
-   "type": "Notice",
-   "date": "2026-12-28",
-   "url": "https://www.federalregister.gov/public-inspection/2026-26229/determination-price-based-beef-safeguard-under-the-us-australia-free-trade-agreement",
-   "inspection": true
-  },
-  {
-   "doc": "2026-26454",
-   "title": "Request for Comments: Section 232 National Security Investigation of Imports of Batteries and their Derivatives, Extension of Comment Period",
-   "type": "Notice",
-   "date": "2026-12-29",
-   "url": "https://www.federalregister.gov/public-inspection/2026-26454/request-for-comments-section-232-national-security-investigation-of-imports-of-batteries-and-their",
-   "inspection": true
-  }
- ]
+ "pending": []
 }
