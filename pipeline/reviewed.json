@@ -285,6 +285,11 @@
    "doc": "2026-26229",
    "date": "2026-12-23",
    "note": "USTR determination (US-Australia FTA price-based beef safeguard, HTSUS ch.98 subch. XXII note 8(c)): trigger price not met for 2026, so no safeguard duty applies; AU beef continues under 9822.04.03 (Free) and from 2027-01-01 under 9822.04.01 (Free). No rate, code or date the calculator computes changes. Nothing to encode."
+  },
+  {
+   "doc": "2026-26454",
+   "date": "2026-12-23",
+   "note": "BIS notice (Docket 261222-0009, XRIN 0694-XC148, Section 232 investigation of batteries and their derivatives): extends the comment period on the 91 FR 82999 request for comments to 2027-01-15; investigation only, no action, rate, product list or effective date. Nothing to encode."
   }
  ]
 }
